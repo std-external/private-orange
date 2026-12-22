@@ -6,7 +6,10 @@
 celeste/
 ├── celeste-qa.py     # 主脚本（search / mods / ask）
 ├── sync-docs.sh      # 把 6 个 wiki + 自定义实体总目录镜像到本地
-└── README.md
+├── README.md         # 本文件
+├── ../README.md      # 吃了多少文档 + Agent 总览
+├── ../AGENT.md       # 系统提示词 + 工作流（抄进任何 agent 运行时）
+└── ../docs-inventory.md  # 文档明细
 ```
 
 ## 三个子命令

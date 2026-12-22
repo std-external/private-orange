@@ -160,5 +160,7 @@
 
 ## Celeste 模组文档：橘宝吃了多少 / 私人搜索答疑
 
-- 文档清单（Everest / Helper / Modder / Mapper）：见 [celeste/README.md](celeste/README.md)
-- 不接 IM 的本地 AI 搜索答疑方案 + 可直接跑的脚本：见 [celeste/private-qa-plan.md](celeste/private-qa-plan.md)、[celeste/qa/](celeste/qa/)
+- **一句话答案**：[celeste/README.md](celeste/README.md)（吃了多少 Everest / Helper / Modder / Mapper 文档 + Agent 怎么搭）
+- 文档明细与口径：[celeste/docs-inventory.md](celeste/docs-inventory.md)
+- 私人搜索答疑 Agent 的系统提示词与工作流：[celeste/AGENT.md](celeste/AGENT.md)
+- 可直接跑的检索/问答脚本：[celeste/qa/](celeste/qa/)
