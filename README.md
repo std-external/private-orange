@@ -155,3 +155,10 @@
 - [QQ 机器人文档](https://github.com/tencent-connect/bot-docs) · [QQ 开放平台](https://q.qq.com)
 - [satori](https://github.com/satorijs/satori) · [koishi](https://koishi.chat)
 - [DeepSeek 开放平台](https://platform.deepseek.com)
+
+---
+
+## Celeste 模组文档：橘宝吃了多少 / 私人搜索答疑
+
+- 文档清单（Everest / Helper / Modder / Mapper）：见 [celeste/README.md](celeste/README.md)
+- 不接 IM 的本地 AI 搜索答疑方案 + 可直接跑的脚本：见 [celeste/private-qa-plan.md](celeste/private-qa-plan.md)、[celeste/qa/](celeste/qa/)
