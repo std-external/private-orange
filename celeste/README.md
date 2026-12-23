@@ -32,6 +32,8 @@
 | **MOD** | celeste.weg.fan（GameBanana 镜像）全量目录 | **6,542 条**（Mod 6,357 / Wip 108 / Tool 77）/ 22.7 MB JSON / 简介 4.1 M 字符 / 12,427 个文件 | `~/.cache/celeste-mod/catalog.json` | 本机缓存 |
 | **私有** | 橘宝写过的 Celeste 相关报告（"注意事项"最密集） | 355 篇 / 5.25 MB（其他 259 / CeleMod 46 / Everest 26 / Loenn 14 / Helper 10） | `~/orange/workspace/reports` | 本机（私有） |
 
+> `celeste-next-gym`（`~/orange/workspace/celeste-next-gym`）是**主人开源的仓库**：<https://github.com/std-microblock/celeste-next-gym>（Rust/WASM 重写的 Celeste 物理模拟器 + 逐帧输入工作台）。
+
 **合计（可检索的离线文本）**：≈ **17.6 MB / 2,417 个文件 / 约 40 万行** = 本机 16.1 MB（2,275 个文件）+ 镜像 1.2 MB（141 页 wiki）+ 实体目录 0.31 M 字符。
 
 ## 没吃到的（边界，别当成有）
@@ -49,6 +51,7 @@
 |---|---|---|
 | 语料 | 上面那张表 | 本地 10 个源 + 镜像，`rg` 一次扫 ~17 MB，**0.3–0.5 秒** |
 | 工具 | [`qa/celeste-qa.py`](qa/celeste-qa.py) | `search`（文档/源码检索）· `mods`（搜 mod 目录）· `ask`（检索 + 调模型） |
+| | [`qa/celeste-decompile.py`](qa/celeste-decompile.py) | 自动检测本机反编译器（xxSpy：`ilspycmd` / `dnSpy.Console`…）把 Celeste 反编译到 `~/orange/celeste/src`；TUI（可指定 Celeste 目录）/ CLI / REPL 三个入口 |
 | | `cm`（celeste-mod-cli，本机在 `~/orange/workspace/celeste-mod-cli`，上游地址 <https://codeberg.org/kaizoplant/celeste-mod-cli/>） | 搜/看/下 mod：`cm search` / `cm show` / `cm files` / `cm download` |
 | 联网补语料 | [`qa/sync-docs.sh`](qa/sync-docs.sh) | 一键镜像 6 个 wiki + 自定义实体总目录 |
 | 提示词 | [`AGENT.md`](AGENT.md) | 系统提示词（只依据资料作答、每条结论标出处、没资料就说没有）+ 工作流 + 输出格式 |
@@ -65,6 +68,15 @@ mkdir -p ~/.config/celeste-qa && printf '%s' '你的key' > ~/.config/celeste-qa/
 python3 celeste/qa/celeste-qa.py ask 'FrostHelper 的 EntityMover 有什么注意事项'   # 3) 问答，带 [1] 出处
 python3 celeste/qa/celeste-qa.py search '擦角' -n 3                               # 或只要检索片段
 python3 celeste/qa/celeste-qa.py mods 'FrostHelper' -n 5                          # 或只要 mod 条目
+```
+
+反编译源码（`~/orange/celeste/src`）要重新生成时：
+
+```bash
+python3 celeste/qa/celeste-decompile.py            # TUI：自动检测本机 xxSpy → 指定 Celeste 目录 → 确认输出目录 → 反编译
+python3 celeste/qa/celeste-decompile.py detect     # 只检测本机反编译器 / Celeste 目录 / 输出目录现状
+python3 celeste/qa/celeste-decompile.py decompile --dry-run   # 只打印 ilspycmd 命令
+python3 celeste/qa/celeste-decompile.py repl       # 逐条交互
 ```
 
 `ask` 把检索到的片段（默认 ≤8,000 字符）+ 问题发给 DeepSeek（或 `--api-base` 指定的任意 OpenAI 兼容接口），答案每条结论带 `[1] 路径 L行号` 或 `[M1] mod id`；没配 key 或加 `--no-llm` 时只打印拼好的 prompt，可以贴给任何聊天模型。key 只放文件、脚本不读环境变量，不会上传整个语料。

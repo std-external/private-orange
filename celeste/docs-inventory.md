@@ -18,16 +18,16 @@
 
 | # | 语料 | 路径 | 体量 | 口径 / 说明 |
 |---|---|---|---|---|
-| 1 | Celeste 1.4 反编译源码 | `~/orange/celeste/src` | **919 个 `.cs` / 163,734 行 / 5.51 MB** | `ilspycmd -p --nested-directories -usepdb` 从 `game/Celeste.exe`（2021-03-29 构建）反编译，带原始 pdb 的变量名，0 错误。Celeste 600 / FMOD 228 / Monocle 88 / SimplexNoise 1 / Properties 1。不能直接 `dotnet build`（缺 XNA），是给阅读/检索/模拟器用的 |
+| 1 | Celeste 1.4 反编译源码 | `~/orange/celeste/src` | **919 个 `.cs` / 163,734 行 / 5.51 MB** | `ilspycmd -p --nested-directories -usepdb` 从 `game/Celeste.exe`（2021-03-29 构建）反编译，带原始 pdb 的变量名，0 错误。Celeste 600 / FMOD 228 / Monocle 88 / SimplexNoise 1 / Properties 1。不能直接 `dotnet build`（缺 XNA），是给阅读/检索/模拟器用的。重跑：`python3 celeste/qa/celeste-decompile.py`（自动检测本机 xxSpy 的 TUI/CLI/REPL） |
 | 2 | 游戏本体 | `~/orange/celeste/game` | 1,319 文件 / 1.1 GB；27 个原版地图 `.bin`；Dialog 10 种语言 | `Content/Maps/*.bin`、`Content/Dialog/*.txt`（含简体中文）、贴图图集 |
-| 3 | 技巧手册 | `~/orange/celeste/tech-handbook` | **121 个 `.typ` / 2,723 行 / 0.28 MB**（另 `main.pdf` 181 页 / 3.6 MB） | 120 项权威基线 + 1 项 supplemental（`1-13-dash-aim-sampling`，不进 PDF）；5 项 `product-excluded` → 产品分母 **115，已实现 115**；每条带源码/Rust/测试/E2E 证据卡片。与 `~/orange/workspace/celeste-next-gym/docs/tech-handbook` hardlink，每 30 分钟随仓库同步 |
+| 3 | 技巧手册 | `~/orange/celeste/tech-handbook` | **121 个 `.typ` / 2,723 行 / 0.28 MB**（另 `main.pdf` 181 页 / 3.6 MB） | 120 项权威基线 + 1 项 supplemental（`1-13-dash-aim-sampling`，不进 PDF）；5 项 `product-excluded` → 产品分母 **115，已实现 115**；每条带源码/Rust/测试/E2E 证据卡片。与 `~/orange/workspace/celeste-next-gym/docs/tech-handbook` hardlink（celeste-next-gym 是主人开源的仓库：<https://github.com/std-microblock/celeste-next-gym>），每 30 分钟随仓库同步 |
 | 4 | Everest 源码 | `~/orange/workspace/Everest` | **456 个 `.cs` / 83,921 行 / 3.45 MB**（checkout 185 MB，含库二进制） | `Celeste.Mod.mm` 425 个 / 67,240 行；`EverestSplash` 4 个 / 10,110 行；`MiniInstaller` 10 个 / 1,432 行；`NETCoreifier` 10 个 / 528 行；另 4 个 `.md` |
 | 5 | EverestUltra | `~/orange/workspace/EverestUltra` | 460 个 `.cs` / 85,976 行 + `EVEREST_ULTRA.md` 75 行 | 主人在 Everest 上的 fork |
 | 6 | Loenn 源码 | `~/orange/workspace/Loenn` | **403 个 `.lua` / 43,718 行 / 1.23 MB** + `README.md` 197 行 | `src/entities` 148 个文件、`src/triggers` 43 个文件 = 原版实体/触发器的放置定义和默认值；`src/lang/en_gb.lang` 是界面文案；`docs/examples` 只有 2 张 png，正式文档在 Loenn wiki |
-| 7 | celeste-next-gym 文档 | `~/orange/workspace/celeste-next-gym/docs` | 10 个 `.md` / 0.38 MB（顶层 8 篇 5,302 行）+ `.agents/skills/celeste-gym-cli/SKILL.md` | `architecture.md`、`entity-compatibility.md`、`real-game-gym.md`、`tas-replay.md` 等；本机入口 `~/orange/celeste/celeste-gym` |
+| 7 | celeste-next-gym 文档（主人开源的仓库：<https://github.com/std-microblock/celeste-next-gym>） | `~/orange/workspace/celeste-next-gym/docs` | 10 个 `.md` / 0.38 MB（顶层 8 篇 5,302 行）+ `.agents/skills/celeste-gym-cli/SKILL.md` | `architecture.md`、`entity-compatibility.md`、`real-game-gym.md`、`tas-replay.md` 等；本机入口 `~/orange/celeste/celeste-gym` |
 | 8 | mod 全量目录缓存 | `~/.cache/celeste-mod/catalog.json` | **22.7 MB JSON / 6,542 条** | celeste.weg.fan（GameBanana 国内镜像）：Mod 6,357 / Wip 108 / Tool 77；24 种分类子类组合（最大 Maps/Standalone 3,345）；12,427 个文件；`description` 4,095,363 字符 + `subtitle` 158,831 字符。快照 `2026-12-21T15:14:45Z`，TTL 6 小时 |
 | 9 | Celeste 相关报告 | `~/orange/workspace/reports` | **355 篇 `.md`/`.txt` / 5.25 MB** | 按文件名前缀 `celeste* / celemod* / everest* / loenn* / olympus* / frost* / contort* / chronia* / vivhelper* / xaphan* / helper* / sj-*` 统计。分类：其他 259 / CeleMod 46 / Everest+Olympus 26 / Loenn 14 / Helper 10。整个 reports 目录共 676 篇文本（918 个文件） |
-| 10 | 技能 / 入口文档 | `~/orange/skills/celeste-mod/SKILL.md`（1,951 B）；`~/orange/workspace/celeste-mod-cli/README.md`；`~/orange/workspace/TOOLS.md` | 3 份 | `cm` 命令行 + 接口契约；`TOOLS.md` 的「Celeste 离线资料」章节。celeste-mod-cli（`cm`）可以在 <https://codeberg.org/kaizoplant/celeste-mod-cli/> 获取 |
+| 10 | 技能 / 入口文档 | `~/orange/skills/celeste-mod/SKILL.md`（1,951 B）；`~/orange/workspace/celeste-mod-cli/README.md`；`~/orange/workspace/TOOLS.md`；`celeste/qa/celeste-decompile.py` | 4 份 | `cm` 命令行 + 接口契约；`TOOLS.md` 的「Celeste 离线资料」章节；`celeste-decompile.py`：自动检测本机 xxSpy（`ilspycmd` / `dnSpy.Console`…）把 Celeste 反编译到标准工作目录 `~/orange/celeste/src`（TUI 可指定 Celeste 目录 / CLI / REPL）。celeste-mod-cli（`cm`）可以在 <https://codeberg.org/kaizoplant/celeste-mod-cli/> 获取 |
 
 > `/var/cache/orange-tmp` 里偶尔有别的任务临时解包的 helper 源码（FrostHelper / ChroniaHelper / VivHelper / XaphanHelper / EVM 等），是 LRU 临时目录，**不算**长期语料。
 
@@ -51,7 +51,7 @@
 
 | 语料 | 谁更新 | 怎么更新 |
 |---|---|---|
-| Celeste 源码 / 游戏本体 / 技巧手册 | `orange-repos-sync`（每 30 分钟 fetch + fast-forward，再重新 hardlink 技巧手册） | 自动。改技巧手册要去 `celeste-next-gym` 仓库提 PR，别直接改 `~/orange/celeste/tech-handbook` |
+| Celeste 源码 / 游戏本体 / 技巧手册 | `orange-repos-sync`（每 30 分钟 fetch + fast-forward，再重新 hardlink 技巧手册） | 自动。改技巧手册要去 `celeste-next-gym`（主人开源：<https://github.com/std-microblock/celeste-next-gym>）仓库提 PR，别直接改 `~/orange/celeste/tech-handbook`。反编译源码要重生成：`python3 celeste/qa/celeste-decompile.py`（TUI）/ `decompile` / `repl` |
 | Everest / EverestUltra / Loenn / celeste-next-gym / reports | 同上（`~/orange/workspace/repos.txt` 自动同步） | 自动；reports 随干活新增 |
 | mod 目录缓存 | `cm` | 6 小时过期自动重拉；手动 `cm refresh`；查新发布用 `cm search ... --no-cache` |
 | 在线 wiki / 实体目录 | `celeste/qa/sync-docs.sh` | 随时跑：wiki 是 `git clone --depth 1` + `fetch/reset --hard`，实体目录整页重下并转文本 |

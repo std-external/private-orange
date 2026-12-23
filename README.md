@@ -164,3 +164,5 @@
 - 文档明细与口径：[celeste/docs-inventory.md](celeste/docs-inventory.md)
 - 私人搜索答疑 Agent 的系统提示词与工作流：[celeste/AGENT.md](celeste/AGENT.md)
 - 可直接跑的检索/问答脚本：[celeste/qa/](celeste/qa/)
+- 反编译工具：[celeste/qa/celeste-decompile.py](celeste/qa/celeste-decompile.py)（TUI / CLI / REPL：自动检测本机 xxSpy 反编译器，把 Celeste 反编译到标准工作目录 `~/orange/celeste/src`；TUI 里可指定 Celeste 目录）
+- [celeste-next-gym](https://github.com/std-microblock/celeste-next-gym)：主人开源的 Celeste 物理模拟器 / 逐帧输入工作台（本机在 `~/orange/workspace/celeste-next-gym`）
