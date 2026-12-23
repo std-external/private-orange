@@ -27,7 +27,7 @@
 | 7 | celeste-next-gym 文档 | `~/orange/workspace/celeste-next-gym/docs` | 10 个 `.md` / 0.38 MB（顶层 8 篇 5,302 行）+ `.agents/skills/celeste-gym-cli/SKILL.md` | `architecture.md`、`entity-compatibility.md`、`real-game-gym.md`、`tas-replay.md` 等；本机入口 `~/orange/celeste/celeste-gym` |
 | 8 | mod 全量目录缓存 | `~/.cache/celeste-mod/catalog.json` | **22.7 MB JSON / 6,542 条** | celeste.weg.fan（GameBanana 国内镜像）：Mod 6,357 / Wip 108 / Tool 77；24 种分类子类组合（最大 Maps/Standalone 3,345）；12,427 个文件；`description` 4,095,363 字符 + `subtitle` 158,831 字符。快照 `2026-12-21T15:14:45Z`，TTL 6 小时 |
 | 9 | Celeste 相关报告 | `~/orange/workspace/reports` | **355 篇 `.md`/`.txt` / 5.25 MB** | 按文件名前缀 `celeste* / celemod* / everest* / loenn* / olympus* / frost* / contort* / chronia* / vivhelper* / xaphan* / helper* / sj-*` 统计。分类：其他 259 / CeleMod 46 / Everest+Olympus 26 / Loenn 14 / Helper 10。整个 reports 目录共 676 篇文本（918 个文件） |
-| 10 | 技能 / 入口文档 | `~/orange/skills/celeste-mod/SKILL.md`（1,951 B）；`~/orange/workspace/celeste-mod-cli/README.md`；`~/orange/workspace/TOOLS.md` | 3 份 | `cm` 命令行 + 接口契约；`TOOLS.md` 的「Celeste 离线资料」章节 |
+| 10 | 技能 / 入口文档 | `~/orange/skills/celeste-mod/SKILL.md`（1,951 B）；`~/orange/workspace/celeste-mod-cli/README.md`；`~/orange/workspace/TOOLS.md` | 3 份 | `cm` 命令行 + 接口契约；`TOOLS.md` 的「Celeste 离线资料」章节。celeste-mod-cli（`cm`）可以在 <https://codeberg.org/kaizoplant/celeste-mod-cli/> 获取 |
 
 > `/var/cache/orange-tmp` 里偶尔有别的任务临时解包的 helper 源码（FrostHelper / ChroniaHelper / VivHelper / XaphanHelper / EVM 等），是 LRU 临时目录，**不算**长期语料。
 

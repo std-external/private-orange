@@ -9,7 +9,7 @@
   - `python3 celeste/qa/celeste-qa.py search "<查询>" -n <N>` → 本地文档/源码片段（带 `路径 L起-止`）
   - `python3 celeste/qa/celeste-qa.py mods "<查询>" -n <N>` → mod 目录命中（名字/作者/id/分类/更新/下载/页面/简介）
   - `python3 celeste/qa/celeste-qa.py ask "<问题>"` → 上面两步 + 调模型（默认 DeepSeek）
-  - `cm search / show / files / download <id>` → celeste.weg.fan 客户端（详情、文件、下载）
+  - `cm`（celeste-mod-cli，可在 <https://codeberg.org/kaizoplant/celeste-mod-cli/> 获取）`search / show / files / download <id>` → celeste.weg.fan 客户端（详情、文件、下载）
   - `rg` / `cat` → 直接看命中的原文行号
 - **离线先决条件**（没做过就做一次）：`bash celeste/qa/sync-docs.sh`（镜像 wiki + 实体目录）、`cm refresh`（mod 目录缓存）、key 放 `~/.config/celeste-qa/api_key`（`chmod 600`）。
 

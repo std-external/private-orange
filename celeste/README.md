@@ -49,7 +49,7 @@
 |---|---|---|
 | 语料 | 上面那张表 | 本地 10 个源 + 镜像，`rg` 一次扫 ~17 MB，**0.3–0.5 秒** |
 | 工具 | [`qa/celeste-qa.py`](qa/celeste-qa.py) | `search`（文档/源码检索）· `mods`（搜 mod 目录）· `ask`（检索 + 调模型） |
-| | `cm`（celeste-mod-cli，见 `~/orange/workspace/celeste-mod-cli`） | 搜/看/下 mod：`cm search` / `cm show` / `cm files` / `cm download` |
+| | `cm`（celeste-mod-cli，本机在 `~/orange/workspace/celeste-mod-cli`，上游地址 <https://codeberg.org/kaizoplant/celeste-mod-cli/>） | 搜/看/下 mod：`cm search` / `cm show` / `cm files` / `cm download` |
 | 联网补语料 | [`qa/sync-docs.sh`](qa/sync-docs.sh) | 一键镜像 6 个 wiki + 自定义实体总目录 |
 | 提示词 | [`AGENT.md`](AGENT.md) | 系统提示词（只依据资料作答、每条结论标出处、没资料就说没有）+ 工作流 + 输出格式 |
 | 明细 | [`docs-inventory.md`](docs-inventory.md) | 每一项的完整口径、路径、更新方式 |

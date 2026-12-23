@@ -50,7 +50,7 @@ python3 celeste-qa.py ask '某个问题' --context-out /tmp/q.md  # prompt 另�
 
 ## 语料
 
-见脚本顶部 `default_sources()`：镜像文档、技巧手册、Celeste 反编译源码、Everest 源码、EverestUltra 文档、Loenn 源码/README、celeste-next-gym 文档、celeste-mod-cli 文档、Celeste 相关报告。路径不存在的自动跳过；换成你自己的目录改这个函数即可（`(显示名, 路径, 文件glob 列表或 None, 权重)`）。
+见脚本顶部 `default_sources()`：镜像文档、技巧手册、Celeste 反编译源码、Everest 源码、EverestUltra 文档、Loenn 源码/README、celeste-next-gym 文档、celeste-mod-cli 文档（`cm`，可以在 <https://codeberg.org/kaizoplant/celeste-mod-cli/> 获取）、Celeste 相关报告。路径不存在的自动跳过；换成你自己的目录改这个函数即可（`(显示名, 路径, 文件glob 列表或 None, 权重)`）。
 
 ## 分词 / 打分（想调效果看这里）
 
